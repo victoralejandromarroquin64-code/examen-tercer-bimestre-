@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Marroquín | Especialistas Automotrices</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f4f6f9;
+            --bg-card: #ffffff;
+            --text-color: #1a1a1a;
+            --text-muted: #666666;
+            --primary-blue: #0d47a1;
+            --secondary-red: #d32f2f;
+            --dark-gray: #212121;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body.dark-mode {
+            --bg-main: #121212;
+            --bg-card: #1e1e1e;
+            --text-color: #f5f5f5;
+            --text-muted: #aaaaaa;
+            --dark-gray: #000000;
+            --light-gray: #333333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-color);
+            transition: var(--transition);
+            line-height: 1.6;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            background-color: var(--dark-gray);
+            color: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--secondary-red);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary-red);
+        }
+
+        /* DROPDOWN MENU */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--bg-card);
+            min-width: 180px;
+            box-shadow: var(--shadow);
+            border-radius: 5px;
+            top: 100%;
+            left: 0;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            color: var(--text-color);
+            padding: 12px 16px;
+            display: block;
+        }
+
+        .dropdown-content a:hover {
+            background-color: var(--primary-blue);
+            color: #fff;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* ACTIONS (DARK MODE & SEARCH) */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .theme-toggle, .search-box input {
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: none;
+            outline: none;
+        }
+
+        .theme-toggle {
+            background: var(--secondary-red);
+            color: white;
+            cursor: pointer;
+            border: none;
+            font-weight: bold;
+        }
+
+        .search-box input {
+            background: #333;
+            color: #fff;
+        }
+
+        /* HERO SECTION & ANIMATION */
+        .hero {
+            position: relative;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=1200&q=80') center/cover;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+
+        .btn-cta {
+            background-color: var(--secondary-red);
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            background-color: #b71c1c;
+            transform: scale(1.05);
+        }
+
+        /* CAR ANIMATION */
+        .car-animation-track {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            height: 60px;
+            overflow: hidden;
+        }
+
+        .car-animated {
+            position: absolute;
+            left: -150px;
+            font-size: 2.5rem;
+            color: var(--secondary-red);
+            animation: driveIn 6s ease-out infinite;
+        }
+
+        @keyframes driveIn {
+            0% { left: -100px; }
+            50% { left: 45%; }
+            70% { left: 45%; }
+            100% { left: 105%; }
+        }
+
+        /* MAIN CONTAINER */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            color: var(--primary-blue);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            width: 80px;
+            height: 4px;
+            background: var(--secondary-red);
+            display: block;
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* GRID LAYOUTS */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* QUICK DIAGNOSTIC */
+        .diagnostic-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #diagnostic-result {
+            margin-top: 15px;
+            padding: 15px;
+            background-color: var(--light-gray);
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* APPOINTMENT FORM */
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--light-gray);
+            border-radius: 5px;
+            background-color: var(--bg-main);
+            color: var(--text-color);
+        }
+
+        /* REPAIR TRACKER */
+        .tracker-box {
+            background-color: var(--bg-card);
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 40px;
+        }
+
+        .progress-bar-bg {
+            background-color: var(--light-gray);
+            height: 25px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 65%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-red));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        /* MINI GAME */
+        .minigame-container {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin: 40px 0;
+        }
+
+        /* COUNTERS */
+        .counters {
+            display: flex;
+            justify-content: space-around;
+            background: var(--dark-gray);
+            color: white;
+            padding: 40px 20px;
+            margin: 40px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .counter-item h3 {
+            font-size: 2.5rem;
+            color: var(--secondary-red);
+        }
+
+        /* FAQ ACCORDION */
+        .faq-item {
+            background-color: var(--bg-card);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 15px 20px;
+            background-color: var(--bg-card);
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .faq-answer {
+            padding: 0 20px 15px;
+            display: none;
+            color: var(--text-muted);
+        }
+
+        /* WHATSAPP & FLOATING CHAT */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+            text-decoration: none;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--dark-gray);
+            color: white;
+            padding: 40px 20px 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .counters {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fa-solid fa-wrench"></i> Taller <span>Marroquín</span>
+            </div>
+            <ul class="nav-links">
+                <li class="dropdown">
+                    <a href="#">Empresa <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="#nosotros">Nosotros</a>
+                        <a href="#instalaciones">Instalaciones</a>
+                        <a href="#marcas">Marcas</a>
+                    </div>
+                </li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#repuestos">Repuestos</a></li>
+                <li><a href="#diagnostico">Diagnóstico</a></li>
+                <li><a href="#citas">Agendar Cita</a></li>
+                <li><a href="#blog">Blog</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="search-box">
+                    <input type="text" id="serviceSearch" placeholder="Buscar servicio..." onkeyup="filterServices()">
+                </div>
+                <button class="theme-toggle" onclick="toggleDarkMode()"><i class="fa-solid fa-moon"></i></button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <h1>Taller Mecánico Marroquín</h1>
+        <p>Tecnología, precisión y confianza para el mantenimiento integral de su vehículo.</p>
+        <a href="#citas" class="btn-cta"><i class="fa-solid fa-calendar-check"></i> Agendar Cita Ahora</a>
+
+        <div class="car-animation-track">
+            <i class="fa-solid fa-car-side car-animated"></i>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- CONTADORES -->
+        <section class="counters">
+            <div class="counter-item">
+                <h3 id="count1">2,500+</h3>
+                <p>Vehículos Reparados</p>
+            </div>
+            <div class="counter-item">
+                <h3 id="count2">99%</h3>
+                <p>Clientes Satisfechos</p>
+            </div>
+            <div class="counter-item">
+                <h3>15+</h3>
+                <p>Años de Experiencia</p>
+            </div>
+        </section>
+
+        <!-- DIAGNÓSTICO RÁPIDO -->
+        <section id="diagnostico" style="margin-bottom: 50px;">
+            <h2 class="section-title">Diagnóstico Rápido de Fallas</h2>
+            <div class="card" style="text-align: center;">
+                <p>Seleccione lo que le ocurre a su vehículo para obtener un informe preliminar:</p><br>
+                <button class="diagnostic-btn" onclick="diagnose('no-enciende')"><i class="fa-solid fa-power-off"></i> El carro no enciende</button>
+                <button class="diagnostic-btn" onclick="diagnose('ruido')"><i class="fa-solid fa-volume-high"></i> Hace un ruido extraño</button>
+                <button class="diagnostic-btn" onclick="diagnose('calienta')"><i class="fa-solid fa-temperature-high"></i> Se calienta el motor</button>
+                <button class="diagnostic-btn" onclick="diagnose('humo')"><i class="fa-solid fa-smog"></i> Sale humo del escape</button>
+                
+                <div id="diagnostic-result">Seleccione una opción arriba para iniciar la evaluación.</div>
+            </div>
+        </section>
+
+        <!-- REPAIR PROGRESS TRACKER -->
+        <section class="tracker-box">
+            <h2 class="section-title">Estado de Reparación en Tiempo Real</h2>
+            <p>Ingrese su orden de trabajo para consultar el progreso:</p>
+            <div style="display: flex; gap: 10px; margin: 15px 0;">
+                <input type="text" id="orderInput" placeholder="Ej: TM-8842" style="padding: 10px; border-radius: 5px; border: 1px solid var(--light-gray); flex: 1;">
+                <button class="btn-cta" style="border-radius: 5px;" onclick="trackRepair()">Consultar</button>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progressFill">65% - En Proceso de Ensamblado</div>
+            </div>
+        </section>
+
+        <!-- SERVICIOS -->
+        <section id="servicios" style="margin-bottom: 50px;">
+            <h2 class="section-title">Nuestros Servicios Profesionales</h2>
+            <div class="grid-3" id="servicesGrid">
+                <div class="card service-card"><h3><i class="fa-solid fa-oil-can"></i> Cambio de Aceite</h3><p>Filtros y lubricante sintético de alto rendimiento.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-sliders"></i> Afiliación y Mantenimiento</h3><p>Puesta a punto completa para rendimiento óptimo.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-laptop-code"></i> Diagnóstico Computarizado</h3><p>Escaneo completo con equipos multimarca.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-gears"></i> Reparación de Motor</h3><p>Overhaul, rectificación y ajustes de precisión.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-dharmachakra"></i> Reparación de Transmisión</h3><p>Cajas mecánicas y automáticas de última generación.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-compact-disc"></i> Frenos y Seguridad</h3><p>Rectificación de discos, pastillas y fluidos.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-car-burst"></i> Suspensión y Dirección</h3><p>Amortiguadores, cremalleras y terminales.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-bolt"></i> Sistema Electrónico</h3><p>Reparación de alternadores, starter y cableado.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-snowflake"></i> Aire Acondicionado</h3><p>Carga de gas refrigerante y reparación de fugas.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-circle-dot"></i> Cambio de Llantas y Alineación</h3><p>Balanceo dinámico y alineación 3D computarizada.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-fire-flame-curved"></i> Escape y Soldadura</h3><p>Reparación de mofles y soldadura de precisión.</p></div>
+                <div class="card service-card"><h3><i class="fa-solid fa-clipboard-check"></i> Revisión Previaje</h3><p>Inspección técnica de 50 puntos antes de salir a carretera.</p></div>
+            </div>
+        </section>
+
+        <!-- CATÁLOGO DE REPUESTOS -->
+        <section id="repuestos" style="margin-bottom: 50px;">
+            <h2 class="section-title">Catálogo de Repuestos Originales</h2>
+            <div class="grid-3">
+                <div class="card"><i class="fa-solid fa-car-battery fa-2x" style="color:var(--secondary-red)"></i><h3>Baterías de Alto Rendimiento</h3></div>
+                <div class="card"><i class="fa-solid fa-bottle-droplet fa-2x" style="color:var(--primary-blue)"></i><h3>Aceites y Sintéticos</h3></div>
+                <div class="card"><i class="fa-solid fa-filter fa-2x" style="color:var(--secondary-red)"></i><h3>Filtros de Aire y Aceite</h3></div>
+                <div class="card"><i class="fa-solid fa-plug fa-2x" style="color:var(--primary-blue)"></i><h3>Bujías Iridium/Platino</h3></div>
+                <div class="card"><i class="fa-solid fa-shield-halved fa-2x" style="color:var(--secondary-red)"></i><h3>Pastillas de FrenoCerámicas</h3></div>
+                <div class="card"><i class="fa-solid fa-arrows-up-down fa-2x" style="color:var(--primary-blue)"></i><h3>Amortiguadores Reforzados</h3></div>
+            </div>
+        </section>
+
+        <!-- FORMULARIO DE CITAS Y ESPECIFICACIÓN -->
+        <section id="citas" style="margin-bottom: 50px;">
+            <h2 class="section-title">Agendar Cita en Taller Marroquín</h2>
+            <div class="card">
+                <form id="appointmentForm" onsubmit="submitForm(event)">
+                    <div class="grid-3">
+                        <div class="form-group">
+                            <label>Nombre Completo *</label>
+                            <input type="text" required placeholder="Ej. Juan Pérez">
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono / WhatsApp *</label>
+                            <input type="tel" required placeholder="Ej. +502 5555 5555">
+                        </div>
+                        <div class="form-group">
+                            <label>Marca y Modelo *</label>
+                            <input type="text" required placeholder="Ej. Toyota Corolla 2018">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha Preferida de Atención</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Descripción del Problema o Falla (¿Qué siente en el vehículo?)</label>
+                        <textarea rows="4" placeholder="Describa ruidos, vibraciones, pérdidas de potencia, etc..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-cta" style="width: 100%;">Confirmar Cita</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- MINIJUEGO DE ESPERA (30 SEGUNDOS) -->
+        <section class="minigame-container">
+            <h2><i class="fa-solid fa-gamepad"></i> Minijuego de Espera (30 Segundos)</h2>
+            <p>Haga clic rápido en la tuerca mientras espera el diagnóstico:</p>
+            <div style="margin: 20px 0;">
+                <button id="clickerBtn" onclick="scorePoint()" disabled class="btn-cta" style="font-size: 2rem; padding: 20px 40px;"><i class="fa-solid fa-nut-bolt"></i></button>
+            </div>
+            <p>Puntos: <span id="gameScore" style="font-weight: bold; font-size: 1.5rem;">0</span> | Tiempo restante: <span id="gameTimer" style="font-weight: bold; color: var(--secondary-red);">30</span>s</p>
+            <button onclick="startGame()" class="diagnostic-btn" style="margin-top: 10px;">Iniciar Juego</button>
+        </section>
+
+        <!-- GALERÍA ANTES Y DESPUÉS -->
+        <section id="instalaciones" style="margin-bottom: 50px;">
+            <h2 class="section-title">Galería de Trabajos e Instalaciones</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=500&q=80" alt="Mecánico trabajando" style="width: 100%; border-radius: 5px;">
+                    <h4 style="margin-top: 10px;">Personal Altamente Capacitado</h4>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=500&q=80" alt="Suspensión" style="width: 100%; border-radius: 5px;">
+                    <h4 style="margin-top: 10px;">Cambios de Suspensión y Dirección</h4>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?auto=format&fit=crop&w=500&q=80" alt="Taller" style="width: 100%; border-radius: 5px;">
+                    <h4 style="margin-top: 10px;">Instalaciones Modernas y Equipadas</h4>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARCAS ATENDIDAS -->
+        <section id="marcas" style="margin-bottom: 50px; text-align: center;">
+            <h2 class="section-title">Marcas que Atendemos</h2>
+            <p style="margin-bottom: 20px;">Toyota, Honda, Nissan, Mazda, Chevrolet, Ford, Hyundai, Kia, Isuzu, Mercedes-Benz y muchas marcas más.</p>
+        </section>
+
+        <!-- BLOG / ARTÍCULOS -->
+        <section id="blog" style="margin-bottom: 50px;">
+            <h2 class="section-title">Consejos y Blog Automotriz</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3>Cómo Cuidar el Motor de tu Auto</h3>
+                    <p>Recomendaciones para prolongar la vida útil de los componentes internos.</p>
+                </div>
+                <div class="card">
+                    <h3>¿Cuándo Cambiar el Aceite?</h3>
+                    <p>Conoce la diferencia entre aceites minerales, semi-sintéticos y 100% sintéticos.</p>
+                </div>
+                <div class="card">
+                    <h3>Señales de Frenos Gastados</h3>
+                    <p>Vibraciones, chillidos y sobrecalentamiento: identifícalos a tiempo.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SISTEMA DE VOTACIÓN / CALIFICACIONES -->
+        <section style="margin-bottom: 50px;">
+            <h2 class="section-title">Califica Nuestro Servicio</h2>
+            <div class="card" style="text-align: center;">
+                <p>¿Qué te parece la atención en Taller Marroquín?</p>
+                <div style="font-size: 2rem; color: gold; margin: 15px 0; cursor: pointer;">
+                    <i class="fa-solid fa-star" onclick="rate(1)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(2)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(3)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(4)"></i>
+                    <i class="fa-solid fa-star" onclick="rate(5)"></i>
+                </div>
+                <p id="ratingFeedback"></p>
+            </div>
+        </section>
+
+        <!-- FAQS -->
+        <section style="margin-bottom: 50px;">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Cada cuánto se debe cambiar el aceite? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Se recomienda cada 5,000 km para aceites minerales y cada 10,000 km para aceites 100% sintéticos.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Cuánto tiempo toma una afiliación completa? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Aproximadamente entre 2 a 4 horas, dependiendo de la marca del vehículo.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">¿Aceptan tarjetas de crédito/débito y dan garantía? <i class="fa-solid fa-chevron-down"></i></div>
+                <div class="faq-answer">Sí, aceptamos todas las tarjetas de crédito/débito y ofrecemos garantía por escrito en repuestos y mano de obra.</div>
+            </div>
+        </section>
+
+        <!-- MAPA DE UBICACIÓN -->
+        <section style="margin-bottom: 50px;">
+            <h2 class="section-title">Ubicación del Taller</h2>
+            <div class="card" style="padding: 0; overflow: hidden; height: 300px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.80802700344!2d-90.5132!3d14.6349!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDM4JzA1LjYiTiA5MMKwMzAnNDcuNSJX!5e0!3m2!1ses!2sgt!4v1620000000000!5m2!1ses!2sgt" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/50255555555" class="whatsapp-float" target="_blank" title="Chat en vivo WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Taller Marroquín. Todos los derechos reservados. Mantenimiento y reparación automotriz de alta precisión.</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // DARK MODE TOGGLE
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+
+        // QUICK DIAGNOSTIC TOOL
+        function diagnose(type) {
+            const resultBox = document.getElementById('diagnostic-result');
+            switch(type) {
+                case 'no-enciende':
+                    resultBox.innerHTML = "<i class='fa-solid fa-triangle-exclamation' style='color:red;'></i> Causa posible: Batería descargada, falla en el motor de arranque (starter) o bomba de combustible.";
+                    break;
+                case 'ruido':
+                    resultBox.innerHTML = "<i class='fa-solid fa-triangle-exclamation' style='color:orange;'></i> Causa posible: Falla en fajas/correas, pastillas de freno desgastadas o amortiguadores en mal estado.";
+                    break;
+                case 'calienta':
+                    resultBox.innerHTML = "<i class='fa-solid fa-triangle-exclamation' style='color:red;'></i> Causa posible: Fuga de refrigerante, termostato pegado o falla en el ventilador del radiador.";
+                    break;
+                case 'humo':
+                    resultBox.innerHTML = "<i class='fa-solid fa-triangle-exclamation' style='color:red;'></i> Causa posible: Humo azul (quema de aceite), humo negro (mezcla rica de combustible), humo blanco (empaque de culata).";
+                    break;
+            }
+        }
+
+        // SEARCH FILTER FOR SERVICES
+        function filterServices() {
+            let input = document.getElementById('serviceSearch').value.toLowerCase();
+            let cards = document.getElementsByClassName('service-card');
+
+            for (let card of cards) {
+                let text = card.innerText.toLowerCase();
+                if (text.includes(input)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            }
+        }
+
+        // FORM SUBMISSION
+        function submitForm(event) {
+            event.preventDefault();
+            alert("¡Cita agendada con éxito en Taller Marroquín! Nos comunicaremos con usted a la brevedad.");
+            document.getElementById('appointmentForm').reset();
+        }
+
+        // MINI GAME LOGIC (30 SECONDS TIMER)
+        let score = 0;
+        let timeLeft = 30;
+        let timerId = null;
+
+        function startGame() {
+            score = 0;
+            timeLeft = 30;
+            document.getElementById('gameScore').innerText = score;
+            document.getElementById('gameTimer').innerText = timeLeft;
+            document.getElementById('clickerBtn').disabled = false;
+
+            if (timerId) clearInterval(timerId);
+
+            timerId = setInterval(() => {
+                timeLeft--;
+                document.getElementById('gameTimer').innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerId);
+                    document.getElementById('clickerBtn').disabled = true;
+                    alert("¡Tiempo terminado! Lograste un total de " + score + " ajuste(s) de tuerca en Taller Marroquín.");
+                }
+            }, 1000);
+        }
+
+        function scorePoint() {
+            score++;
+            document.getElementById('gameScore').innerText = score;
+        }
+
+        // REPAIR PROGRESS TRACKER
+        function trackRepair() {
+            let code = document.getElementById('orderInput').value;
+            let progressFill = document.getElementById('progressFill');
+            if(code.trim() === '') {
+                alert("Por favor ingrese un número de orden válido.");
+                return;
+            }
+            progressFill.style.width = "85%";
+            progressFill.innerText = "85% - Diagnóstico Completado y Repuestos Instalados";
+        }
+
+        // FAQ ACCORDION TOGGLE
+        function toggleFaq(element) {
+            let answer = element.nextElementSibling;
+            if (answer.style.display === "block") {
+                answer.style.display = "none";
+            } else {
+                answer.style.display = "block";
+            }
+        }
+
+        // RATING SYSTEM
+        function rate(stars) {
+            document.getElementById('ratingFeedback').innerText = "¡Gracias por calificar a Taller Marroquín con " + stars + " estrellas!";
+        }
+    </script>
+</body>
+</html>
